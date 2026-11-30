@@ -188,7 +188,7 @@ function defaults($com, $attr, $val, &$counts)
  */
 function systemCommands(&$counts, $argv)
 {
-    $dryRun = !in_array('-y', $argv);
+    $dryRun = in_array('--dry-run', $argv);
 
     $commands = [
         [
@@ -208,6 +208,13 @@ function systemCommands(&$counts, $argv)
             'read' => 'sysadminctl -screenLock status 2>&1 | grep -oE "delay is [0-9]+" | grep -oE "[0-9]+"',
             'expected' => '900',
             'write' => 'sysadminctl -screenLock 900 -password -',
+        ],
+        [
+            // Apple Silicon の NVRAM 設定。%00 で蓋を開けた時・電源接続時の両方の自動起動を無効化
+            'name' => '蓋を開けた時・電源接続時の自動起動を無効化',
+            'read' => 'nvram BootPreference 2>/dev/null | cut -f2',
+            'expected' => '%00',
+            'write' => 'sudo nvram BootPreference=%00',
         ],
     ];
 
