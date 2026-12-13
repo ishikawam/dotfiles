@@ -115,6 +115,9 @@
 /.claude/state/
 /.claude/skills/synced/
 /.claude/skills/dotfiles/SKILL.md
+/.claude/rm-guard/
+/.claude/skills/
+/.claude/uploads/
 
 # Chromeの.gitignoreは登録できない。> .gitあるから。
 
