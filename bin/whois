@@ -21,5 +21,5 @@ else
     echo
     echo "### whois.jprs.jp の結果 (ドメイン) ###"
     echo
-    /usr/bin/whois -h whois.jprs.jp "$TARGET" | iconv -f ISO-2022-JP -t UTF-8
+    /usr/bin/whois -h whois.jprs.jp "$TARGET"
 fi
