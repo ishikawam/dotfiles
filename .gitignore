@@ -118,6 +118,7 @@
 /.claude/rm-guard/
 /.claude/skills/
 /.claude/uploads/
+/.claude/cc-plugin-buddy/
 
 # Chromeの.gitignoreは登録できない。> .gitあるから。
 
