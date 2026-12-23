@@ -8,3 +8,7 @@
 if [ -f ~/.bashrc ] ; then
 	. ~/.bashrc
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/masayuki.ishikawa/.local/bin:$PATH"

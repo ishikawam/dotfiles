@@ -242,3 +242,7 @@ if [ -e /usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk ]; then
     source /usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/path.zsh.inc
     source /usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/completion.zsh.inc
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/masayuki.ishikawa/.local/bin:$PATH"
