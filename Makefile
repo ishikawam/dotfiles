@@ -598,6 +598,31 @@ chrome-install-extensions: ## Chrome拡張機能のインストール
 		echo "全ての設定ページを開きました"; \
 	fi
 
+# 拡張 ID はディレクトリの絶対パスで決まるため、全端末で同じパスに置く
+TAB_GROUP_SEARCH_DIR := $(HOME)/git/ishikawam/tab-group-search
+
+chrome-install-tab-group-search: ## 保存済みタブグループ検索拡張tab-group-searchのインストール
+	@if [ ! -d "$(TAB_GROUP_SEARCH_DIR)" ]; then \
+		git clone git@github.com:ishikawam/tab-group-search.git "$(TAB_GROUP_SEARCH_DIR)"; \
+	fi
+	$(MAKE) -C "$(TAB_GROUP_SEARCH_DIR)" install
+	@echo ""
+	@echo "========================================"
+	@echo "【Chromeでの手動設定】"
+	@echo "========================================"
+	@echo ""
+	@echo "1. 使いたいプロファイルで chrome://extensions を開き、デベロッパーモードをオンにする"
+	@echo "2. 「パッケージ化されていない拡張機能を読み込む」で以下を選ぶ"
+	@echo "     $(TAB_GROUP_SEARCH_DIR)/extension"
+	@echo "3. 表示された ID が上の「想定する拡張 ID」と一致することを確認する"
+	@echo "4. 初回の復元時に TabGroupRestorer へのアクセシビリティ権限を許可する"
+	@echo "     システム設定 → プライバシーとセキュリティ → アクセシビリティ"
+	@echo ""
+	@read -p "chrome://extensions を開きますか？ (y/N): " answer; \
+	if [ "$$answer" = "y" ] || [ "$$answer" = "Y" ]; then \
+		open -a "Google Chrome" "chrome://extensions"; \
+	fi
+
 macos-manual-settings: ## macOSの手動設定をガイド
 	@echo "========================================"
 	@echo "【macOS 手動設定ガイド】"
